@@ -1,0 +1,464 @@
+:root {
+    --bg-primary: #0a0e27;
+    --bg-secondary: #141b2d;
+    --bg-card: #1e2139;
+    --display-bg: #161b30;
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0;
+    --accent-color: #6366f1;
+    --accent-hover: #7c3aed;
+    --operator-bg: #2d3561;
+    --operator-hover: #3d4571;
+    --number-bg: #252945;
+    --number-hover: #2f3458;
+    --equals-bg: #10b981;
+    --equals-hover: #059669;
+    --delete-bg: #ef4444;
+    --delete-hover: #dc2626;
+    --clear-bg: #f59e0b;
+    --clear-hover: #d97706;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== LIGHT THEME ===== */
+.light-theme {
+    --bg-primary: #f0f4f8;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --display-bg: #e2e8f0;
+    --text-primary: #1a202c;
+    --text-secondary: #4a5568;
+    --accent-color: #6366f1;
+    --accent-hover: #4f46e5;
+    --operator-bg: #e0e7ff;
+    --operator-hover: #c7d2fe;
+    --number-bg: #f1f5f9;
+    --number-hover: #e2e8f0;
+    --equals-bg: #10b981;
+    --equals-hover: #059669;
+    --delete-bg: #ef4444;
+    --delete-hover: #dc2626;
+    --clear-bg: #f59e0b;
+    --clear-hover: #d97706;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-primary);
+    transition: background 0.3s ease;
+}
+
+/* ===== BACKGROUND PATTERN ===== */
+.background-animation {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    background: 
+        linear-gradient(45deg, transparent 48%, var(--border-color) 48%, var(--border-color) 52%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, var(--border-color) 48%, var(--border-color) 52%, transparent 52%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+    opacity: 0.3;
+}
+
+.circle {
+    display: none;
+}
+
+/* ===== CALCULATOR WRAPPER ===== */
+.calculator-wrapper {
+    position: relative;
+    z-index: 10;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== CALCULATOR ===== */
+.calculator {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 
+        0 10px 40px var(--shadow),
+        0 0 0 1px var(--border-color);
+    width: 400px;
+    max-width: 95vw;
+    transition: all 0.3s ease;
+}
+
+/* ===== HEADER ===== */
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.header-left i {
+    font-size: 1.4rem;
+    color: var(--accent-color);
+}
+
+.theme-toggle {
+    background: var(--accent-color);
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.theme-toggle:hover {
+    background: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* ===== DISPLAY ===== */
+.display-container {
+    background: var(--display-bg);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border: 1px solid var(--border-color);
+}
+
+.display-secondary {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    text-align: right;
+    min-height: 24px;
+    margin-bottom: 4px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#display1 {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    text-align: right;
+    padding: 0;
+    font-weight: 400;
+    transition: all 0.2s ease;
+}
+
+#display1:focus {
+    outline: none;
+}
+
+#display1::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+/* ===== BUTTONS GRID ===== */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    border: none;
+    padding: 22px;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px var(--shadow);
+}
+
+/* Number Buttons */
+.btn-number {
+    background: var(--number-bg);
+    color: var(--text-primary);
+}
+
+.btn-number:hover {
+    background: var(--number-hover);
+}
+
+/* Operator Buttons */
+.btn-operator {
+    background: var(--operator-bg);
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.light-theme .btn-operator {
+    font-weight: 700;
+}
+
+.btn-operator:hover {
+    background: var(--operator-hover);
+}
+
+/* Function Buttons (AC, DEL) */
+.btn-function {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+#clearBtn {
+    background: var(--clear-bg);
+    color: white;
+    border: none;
+}
+
+#clearBtn:hover {
+    background: var(--clear-hover);
+}
+
+#delBtn {
+    background: var(--delete-bg);
+    color: white;
+    border: none;
+}
+
+#delBtn:hover {
+    background: var(--delete-hover);
+}
+
+/* Special Button (Square Root) */
+.btn-special {
+    background: var(--accent-color);
+    color: white;
+    font-size: 1.1rem;
+    border: none;
+}
+
+.btn-special:hover {
+    background: var(--accent-hover);
+}
+
+/* Equals Button */
+.btn-equals {
+    background: var(--equals-bg);
+    color: white;
+    font-size: 1.6rem;
+    border: none;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-equals:hover {
+    background: var(--equals-hover);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+/* ===== FOOTER ===== */
+.calculator-footer {
+    margin-top: 20px;
+    text-align: center;
+    padding-top: 16px;
+    border-top: 2px solid var(--border-color);
+}
+
+.calculator-footer p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.highlight {
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+@keyframes success-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        color: var(--text-primary);
+    }
+    50% { 
+        transform: scale(1.02);
+        color: var(--equals-bg);
+    }
+}
+
+@keyframes ripple-effect {
+    from {
+        transform: scale(0);
+        opacity: 0.6;
+    }
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .calculator {
+        width: 95vw;
+        padding: 20px;
+    }
+
+    #display1 {
+        font-size: 2.2rem;
+    }
+
+    .btn {
+        padding: 20px;
+        font-size: 1.2rem;
+    }
+
+    .btn-operator {
+        font-size: 1.4rem;
+    }
+
+    .btn-equals {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .calculator {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .calculator-header {
+        margin-bottom: 16px;
+    }
+
+    .header-left {
+        font-size: 1rem;
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    #display1 {
+        font-size: 2rem;
+    }
+
+    .display-secondary {
+        font-size: 0.85rem;
+    }
+
+    .display-container {
+        min-height: 100px;
+        padding: 16px;
+    }
+
+    .buttons-grid {
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 18px;
+        font-size: 1.1rem;
+        border-radius: 10px;
+    }
+
+    .btn-function {
+        font-size: 1rem;
+    }
+
+    .btn-operator {
+        font-size: 1.3rem;
+    }
+
+    .btn-equals {
+        font-size: 1.4rem;
+    }
+
+    .calculator-footer p {
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== SMOOTH TRANSITIONS ===== */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn,
+.theme-toggle,
+#display1,
+.calculator,
+body {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
